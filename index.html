@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JellyCoin NYC — Scavenger Hunt</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #080a0f;
+      --surface: #0f1219;
+      --surface2: #161b25;
+      --border: rgba(255,255,255,0.07);
+      --accent: #7c5cfc;
+      --accent2: #f5c842;
+      --accent3: #2dd4bf;
+      --text: #e8eaf0;
+      --muted: #6b7280;
+      --radius: 16px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+      height: 60px;
+      background: rgba(8,10,15,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-badge {
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 100px 48px 80px;
+      text-align: center;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 800px 500px at 50% -100px, rgba(124,92,252,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 400px 300px at 80% 80%, rgba(245,200,66,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(124,92,252,0.12);
+      border: 1px solid rgba(124,92,252,0.3);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 20px;
+      margin-bottom: 28px;
+    }
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(42px, 7vw, 80px);
+      font-weight: 700;
+      letter-spacing: -2px;
+      line-height: 1.05;
+      margin-bottom: 24px;
+    }
+    .hero h1 .grad {
+      background: linear-gradient(135deg, #fff 0%, var(--accent) 50%, var(--accent2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      max-width: 600px;
+      margin: 0 auto 40px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.7;
+    }
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+    .stat {
+      text-align: center;
+    }
+    .stat-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -1px;
+      background: linear-gradient(135deg, var(--accent2), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* ─── SECTION ─── */
+    section {
+      padding: 80px 48px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 700;
+      letter-spacing: -1px;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .section-desc {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 560px;
+      margin-bottom: 48px;
+      line-height: 1.7;
+    }
+
+    /* ─── CARDS ─── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    /* ─── HOW IT WORKS ─── */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      counter-reset: step;
+    }
+    .step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .step::before {
+      counter-increment: step;
+      content: "0" counter(step);
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 48px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.03);
+      line-height: 1;
+    }
+    .step-icon {
+      font-size: 28px;
+      margin-bottom: 16px;
+    }
+    .step h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .step p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* ─── REWARDS TABLE ─── */
+    .reward-table {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .reward-table table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .reward-table th {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 16px 24px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface2);
+    }
+    .reward-table td {
+      padding: 14px 24px;
+      font-size: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .reward-table tr:last-child td { border-bottom: none; }
+    .reward-table tr:hover td { background: rgba(255,255,255,0.02); }
+    .jelly-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(245,200,66,0.1);
+      border: 1px solid rgba(245,200,66,0.25);
+      color: var(--accent2);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+    .dollar-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(45,212,191,0.08);
+      border: 1px solid rgba(45,212,191,0.2);
+      color: var(--accent3);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    /* ─── BUSINESS GRID ─── */
+    .biz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 14px;
+    }
+    .biz-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      transition: border-color 0.2s, transform 0.2s;
+      cursor: default;
+    }
+    .biz-card:hover {
+      border-color: rgba(124,92,252,0.3);
+      transform: translateY(-2px);
+    }
+    .biz-card.featured {
+      border-color: rgba(245,200,66,0.3);
+      background: linear-gradient(135deg, var(--surface) 0%, rgba(245,200,66,0.04) 100%);
+    }
+    .biz-emoji { font-size: 24px; margin-bottom: 10px; }
+    .biz-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .biz-type {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .biz-reward {
+      margin-top: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent2);
+      letter-spacing: 0.3px;
+    }
+    .biz-badge {
+      display: inline-block;
+      background: rgba(245,200,66,0.15);
+      color: var(--accent2);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+    }
+
+    /* ─── TODO BOARDS ─── */
+    .todo-boards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .todo-board {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .todo-board-header {
+      padding: 20px 24px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .todo-board-header .owner {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .todo-board-header h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+    }
+    .todo-board-body { padding: 16px 24px 20px; }
+    .todo-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .todo-item:last-child { border-bottom: none; }
+    .todo-check {
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid rgba(255,255,255,0.2);
+      border-radius: 5px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      cursor: pointer;
+      transition: all 0.15s;
+      position: relative;
+    }
+    .todo-check:hover {
+      border-color: var(--accent);
+      background: rgba(124,92,252,0.1);
+    }
+    .todo-check.done {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .todo-check.done::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 5px;
+      width: 6px;
+      height: 10px;
+      border: 2px solid #fff;
+      border-top: none;
+      border-left: none;
+      transform: rotate(45deg);
+    }
+    .todo-text {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text);
+    }
+    .todo-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 8px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .tag-now { background: rgba(124,92,252,0.2); color: var(--accent); }
+    .tag-soon { background: rgba(45,212,191,0.15); color: var(--accent3); }
+    .tag-later { background: rgba(255,255,255,0.07); color: var(--muted); }
+
+    /* ─── PASSPORT ─── */
+    .passport-preview {
+      position: relative;
+      background: linear-gradient(135deg, #1a1208 0%, #0f1219 100%);
+      border: 1px solid rgba(245,200,66,0.2);
+      border-radius: 20px;
+      padding: 40px;
+      overflow: hidden;
+      max-width: 500px;
+    }
+    .passport-preview::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 20px,
+        rgba(245,200,66,0.015) 20px,
+        rgba(245,200,66,0.015) 40px
+      );
+    }
+    .passport-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 20px;
+      opacity: 0.7;
+    }
+    .passport-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -1px;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .passport-sub {
+      color: rgba(245,200,66,0.6);
+      font-size: 13px;
+      margin-bottom: 28px;
+    }
+    .passport-stamps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+    .stamp {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 10px;
+      border: 1.5px dashed rgba(245,200,66,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      position: relative;
+    }
+    .stamp.filled {
+      border-style: solid;
+      border-color: rgba(245,200,66,0.4);
+      background: rgba(245,200,66,0.05);
+    }
+    .stamp-count {
+      position: absolute;
+      bottom: 3px;
+      right: 5px;
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--accent2);
+      opacity: 0.6;
+    }
+
+    /* ─── AMBASSADOR KIT ─── */
+    .kit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .kit-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+    .kit-item h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .kit-item ul {
+      list-style: none;
+      margin-top: 12px;
+    }
+    .kit-item ul li {
+      font-size: 13px;
+      color: var(--muted);
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .kit-item ul li::before {
+      content: '→';
+      color: var(--accent);
+      flex-shrink: 0;
+      font-size: 12px;
+    }
+
+    /* ─── PITCH SCRIPT ─── */
+    .pitch-box {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      position: relative;
+    }
+    .pitch-box::before {
+      content: '"';
+      position: absolute;
+      top: 16px;
+      left: 28px;
+      font-size: 80px;
+      color: rgba(124,92,252,0.15);
+      font-family: Georgia, serif;
+      line-height: 1;
+    }
+    .pitch-box p {
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--text);
+      padding-left: 16px;
+      border-left: 3px solid var(--accent);
+    }
+    .pitch-box .speaker {
+      margin-top: 16px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* ─── QR SECTION ─── */
+    .qr-section {
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+    .qr-wrap {
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      flex-shrink: 0;
+    }
+    #qrcode { display: block; }
+    .qr-info h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+    }
+    .qr-info p {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+      max-width: 400px;
+    }
+    .app-badges {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+    .app-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 18px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      transition: border-color 0.2s;
+    }
+    .app-badge:hover { border-color: var(--accent); }
+    .app-badge span { font-size: 20px; }
+
+    /* ─── TIMELINE ─── */
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 8px;
+      bottom: 8px;
+      width: 1px;
+      background: var(--border);
+    }
+    .tl-item {
+      position: relative;
+      padding: 0 0 36px 28px;
+    }
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: -4px;
+      top: 8px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px rgba(124,92,252,0.2);
+    }
+    .tl-item.done::before { background: var(--accent3); box-shadow: 0 0 0 3px rgba(45,212,191,0.2); }
+    .tl-week {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .tl-item.done .tl-week { color: var(--accent3); }
+    .tl-item h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .tl-item p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      margin-top: 40px;
+      padding: 48px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+    .footer-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+    footer p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* ─── DIVIDER ─── */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* ─── TAGS ─── */
+    .inline-tag {
+      display: inline-block;
+      background: rgba(124,92,252,0.12);
+      color: var(--accent);
+      border: 1px solid rgba(124,92,252,0.25);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 20px;
+      letter-spacing: 0.3px;
+    }
+
+    @media (max-width: 700px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      section { padding: 60px 20px; }
+      .hero { padding: 60px 20px 50px; }
+      .qr-section { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">JellyCoin NYC</div>
+  <ul class="nav-links">
+    <li><a href="#concept">Concept</a></li>
+    <li><a href="#businesses">Businesses</a></li>
+    <li><a href="#todos">Team To-Dos</a></li>
+    <li><a href="#kit">Ambassador Kit</a></li>
+    <li><a href="#download">Download App</a></li>
+  </ul>
+  <div class="nav-badge">Internal</div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">🗽 30-Day NYC Campaign</div>
+  <h1><span class="grad">JellyCoin NYC</span><br>Scavenger Hunt</h1>
+  <p class="hero-sub">
+    We're rewarding real people for doing real things in NYC. Visit businesses, post your receipts and videos on JellyJelly, earn JellyCoin. The city is the game.
+  </p>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">15</div>
+      <div class="stat-label">Businesses</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">$1,500</div>
+      <div class="stat-label">Total Rewards</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">30</div>
+      <div class="stat-label">Day Campaign</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">10¢</div>
+      <div class="stat-label">Min Reward</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- CONCEPT -->
+<section id="concept">
+  <div class="section-label">The Idea</div>
+  <h2>The City Is the Game</h2>
+  <p class="section-desc">
+    Think Rainforest Cafe passport meets blockchain rewards. Users scan a QR, get a digital passport, and collect Jelly for hitting spots across NYC. Every post is proof. Every visit earns. No crypto knowledge required.
+  </p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-icon">📲</div>
+      <h3>Scan & Download</h3>
+      <p>User scans a QR code at a participating business (or sees our Instagram promo). Downloads JellyJelly and gets their passport.</p>
+    </div>
+    <div class="step">
+      <div class="step-icon">🗺️</div>
+      <h3>Open the Map</h3>
+      <p>A chic interactive map shows all 15 businesses. Each has a challenge: post a receipt, film a video, snap a photo. Absolute value rewards — no crypto volatility.</p>
+    </div>
+    <div class="step">
+      <div class="step-icon">🏪</div>
+      <h3>Visit & Post</h3>
+      <p>Go to Think Coffee. Buy a coffee. Post the receipt on JellyJelly with the store's QR metadata attached. Boom — 10 Jelly credited.</p>
+    </div>
+    <div class="step">
+      <div class="step-icon">🪙</div>
+      <h3>Earn Jelly</h3>
+      <p>10 Jelly = $1. Always. No volatility. Rewards are absolute value — what you earn is what you get. Redeem at participating businesses or hold.</p>
+    </div>
+    <div class="step">
+      <div class="step-icon">📈</div>
+      <h3>Business Pitches Itself</h3>
+      <p>Once we see traction, iqram + Joe walk in. "Look — 47 posts about your spot this week. Want to refill your reward pool?" They say yes.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- REWARD STRUCTURE -->
+<section>
+  <div class="section-label">Rewards</div>
+  <h2>Absolute Value System</h2>
+  <p class="section-desc">
+    The coin goes up, the coin goes down — users don't care. We give rewards in fixed dollar-equivalent Jelly. Crystal clear. No math required.
+  </p>
+
+  <div class="reward-table">
+    <table>
+      <thead>
+        <tr>
+          <th>Action</th>
+          <th>Business</th>
+          <th>Jelly Reward</th>
+          <th>≈ USD Value</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Post a receipt</td>
+          <td>Think Coffee</td>
+          <td><span class="jelly-pill">🪙 10 Jelly</span></td>
+          <td><span class="dollar-pill">≈ $1.00</span></td>
+        </tr>
+        <tr>
+          <td>Post a photo + tag location</td>
+          <td>Halal Cart (iqram's TikTok spot)</td>
+          <td><span class="jelly-pill">🪙 10 Jelly</span></td>
+          <td><span class="dollar-pill">≈ $1.00</span></td>
+        </tr>
+        <tr>
+          <td>Film a Jelly video</td>
+          <td>Busker / Street Musician</td>
+          <td><span class="jelly-pill">🪙 50 Jelly</span></td>
+          <td><span class="dollar-pill">≈ $5.00</span></td>
+        </tr>
+        <tr>
+          <td>Post your experience</td>
+          <td>Buena Vista Social Club</td>
+          <td><span class="jelly-pill">🪙 100 Jelly</span></td>
+          <td><span class="dollar-pill">≈ $10.00</span></td>
+        </tr>
+        <tr>
+          <td>Post a receipt</td>
+          <td>Local Bodega</td>
+          <td><span class="jelly-pill">🪙 10 Jelly</span></td>
+          <td><span class="dollar-pill">≈ $1.00</span></td>
+        </tr>
+        <tr>
+          <td>Post from Broadway show</td>
+          <td>Broadway Venue</td>
+          <td><span class="jelly-pill">🪙 100 Jelly</span></td>
+          <td><span class="dollar-pill">≈ $10.00</span></td>
+        </tr>
+        <tr>
+          <td>Complete the full passport</td>
+          <td>All 15 Businesses</td>
+          <td><span class="jelly-pill">🪙 500 Jelly BONUS</span></td>
+          <td><span class="dollar-pill">≈ $50.00</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PASSPORT CONCEPT -->
+<section>
+  <div class="section-label">User Experience</div>
+  <h2>The Passport</h2>
+  <p class="section-desc">
+    Like the Rainforest Cafe passport — but digital, beautiful, and it pays you. Users fill stamps as they visit each business. The more stamps, the closer to the $50 completion bonus.
+  </p>
+
+  <div style="display: flex; gap: 40px; align-items: flex-start; flex-wrap: wrap;">
+    <div class="passport-preview">
+      <div class="passport-logo">JellyJelly · New York City</div>
+      <div class="passport-title">My Passport</div>
+      <div class="passport-sub">Scavenger Hunt · Spring 2026</div>
+      <div class="passport-stamps">
+        <div class="stamp filled">☕<span class="stamp-count">✓</span></div>
+        <div class="stamp filled">🌯<span class="stamp-count">✓</span></div>
+        <div class="stamp filled">🎵<span class="stamp-count">✓</span></div>
+        <div class="stamp">🍺</div>
+        <div class="stamp">🛒</div>
+        <div class="stamp">🎭</div>
+        <div class="stamp">🌮</div>
+        <div class="stamp">🎸</div>
+        <div class="stamp">🍕</div>
+        <div class="stamp">🥗</div>
+        <div class="stamp">🍜</div>
+        <div class="stamp">📚</div>
+        <div class="stamp">🧁</div>
+        <div class="stamp">🎨</div>
+        <div class="stamp" style="border-color: rgba(245,200,66,0.5); font-size: 14px; font-weight: 700; color: var(--accent2);">+50<br>BONUS</div>
+      </div>
+    </div>
+
+    <div style="flex: 1; min-width: 260px;">
+      <div class="card" style="margin-bottom: 16px;">
+        <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; margin-bottom: 10px;">How Stamps Work</h3>
+        <ul style="list-style: none; display: flex; flex-direction: column; gap: 10px;">
+          <li style="font-size: 14px; color: var(--muted); display: flex; gap: 10px;">
+            <span style="color: var(--accent);">①</span> User visits a business on the list
+          </li>
+          <li style="font-size: 14px; color: var(--muted); display: flex; gap: 10px;">
+            <span style="color: var(--accent);">②</span> Scans QR code on the counter (attaches location metadata to post)
+          </li>
+          <li style="font-size: 14px; color: var(--muted); display: flex; gap: 10px;">
+            <span style="color: var(--accent);">③</span> Posts video/receipt on JellyJelly
+          </li>
+          <li style="font-size: 14px; color: var(--muted); display: flex; gap: 10px;">
+            <span style="color: var(--accent);">④</span> Passport auto-stamps. Jelly credited.
+          </li>
+        </ul>
+      </div>
+      <div class="card">
+        <div style="font-size: 13px; color: var(--muted); margin-bottom: 4px;">Completion Bonus</div>
+        <div style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; color: var(--accent2);">$50 in Jelly</div>
+        <div style="font-size: 13px; color: var(--muted); margin-top: 4px;">Hit all 15 businesses in 30 days</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- BUSINESSES -->
+<section id="businesses">
+  <div class="section-label">Target Businesses</div>
+  <h2>The 15 Spots</h2>
+  <p class="section-desc">
+    Starting around the Solana NYC office — crypto-native crowd already gets this. Mix of food, culture, music, coffee. Each seeded with $100 in JellyCoin rewards.
+  </p>
+
+  <div class="biz-grid">
+    <div class="biz-card featured">
+      <div class="biz-badge">★ Featured</div>
+      <div class="biz-emoji">🌯</div>
+      <div class="biz-name">The Viral Halal Cart</div>
+      <div class="biz-type">Street Food · Midtown</div>
+      <div class="biz-reward">10 Jelly · Post a receipt</div>
+    </div>
+    <div class="biz-card">
+      <div class="biz-emoji">☕</div>
+      <div class="biz-name">Think Coffee</div>
+      <div class="biz-type">Coffee Shop</div>
+      <div class="biz-reward">10 Jelly · Post a receipt</div>
+    </div>
+    <div class="biz-card featured">
+      <div class="biz-badge">★ Featured</div>
+      <div class="biz-emoji">🎵</div>
+      <div class="biz-name">Buena Vista Social Club</div>
+      <div class="biz-type">Music Venue · NYC</div>
+      <div class="biz-reward">100 Jelly · Film a Jelly</div>
+    </div>
+    <div class="biz-card">
+      <div class="biz-emoji">🎸</div>
+      <div class="biz-name">Subway Busker</div>
+      <div class="biz-type">Street Music · TBD Station</div>
+      <div class="biz-reward">50 Jelly · Film them live</div>
+    </div>
+    <div class="biz-card">
+      <div class="biz-emoji">🏪</div>
+      <div class="biz-name">Local Bodega</div>
+      <div class="biz-type">Corner Store · TBD</div>
+      <div class="biz-reward">10 Jelly · Post a receipt</div>
+    </div>
+    <div class="biz-card">
+      <div class="biz-emoji">🎭</div>
+      <div class="biz-name">Broadway Venue</div>
+      <div class="biz-type">Theater · Times Square Area</div>
+      <div class="biz-reward">100 Jelly · Post from the show</div>
+    </div>
+    <div class="biz-card">
+      <div class="biz-emoji">🛒</div>
+      <div class="biz-name">Neighborhood Grocery</div>
+      <div class="biz-type">Grocery Store · TBD</div>
+      <div class="biz-reward">10 Jelly · Post a receipt</div>
+    </div>
+    <div class="biz-card">
+      <div class="biz-emoji">🍕</div>
+      <div class="biz-name">NYC Pizza Spot</div>
+      <div class="biz-type">Restaurant · TBD</div>
+      <div class="biz-reward">10 Jelly · Post a slice</div>
+    </div>
+    <div class="biz-card">
+      <div class="biz-emoji">🥗</div>
+      <div class="biz-name">Healthy Spot</div>
+      <div class="biz-type">Health Food · TBD</div>
+      <div class="biz-reward">10 Jelly · Post a receipt</div>
+    </div>
+    <div class="biz-card">
+      <div class="biz-emoji">🍜</div>
+      <div class="biz-name">Ramen / Noodle Shop</div>
+      <div class="biz-type">Restaurant · TBD</div>
+      <div class="biz-reward">10 Jelly · Post your bowl</div>
+    </div>
+    <div class="biz-card">
+      <div class="biz-emoji">🎨</div>
+      <div class="biz-name">Art Gallery / Pop-up</div>
+      <div class="biz-type">Culture · TBD</div>
+      <div class="biz-reward">50 Jelly · Film a Jelly there</div>
+    </div>
+    <div class="biz-card">
+      <div class="biz-emoji">🧁</div>
+      <div class="biz-name">Bakery / Dessert Shop</div>
+      <div class="biz-type">Bakery · TBD</div>
+      <div class="biz-reward">10 Jelly · Post a receipt</div>
+    </div>
+    <div class="biz-card">
+      <div class="biz-emoji">📚</div>
+      <div class="biz-name">Independent Bookstore</div>
+      <div class="biz-type">Books · TBD</div>
+      <div class="biz-reward">10 Jelly · Post from inside</div>
+    </div>
+    <div class="biz-card">
+      <div class="biz-emoji">🏋️</div>
+      <div class="biz-name">Gym / Fitness Studio</div>
+      <div class="biz-type">Fitness · TBD</div>
+      <div class="biz-reward">10 Jelly · Post your workout</div>
+    </div>
+    <div class="biz-card" style="border-style: dashed; opacity: 0.5;">
+      <div class="biz-emoji">➕</div>
+      <div class="biz-name">Add Your Business</div>
+      <div class="biz-type">Contact us to join</div>
+      <div class="biz-reward">Fill the 15th slot</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TEAM TO-DOS -->
+<section id="todos">
+  <div class="section-label">Team</div>
+  <h2>Who Does What</h2>
+  <p class="section-desc">
+    Three tracks running in parallel. Click checkboxes as things get done.
+  </p>
+
+  <div class="todo-boards">
+
+    <!-- IQRAM -->
+    <div class="todo-board">
+      <div class="todo-board-header">
+        <div class="owner" style="color: var(--accent2);">iqram</div>
+        <h3>Biz Dev & Ambassadorship</h3>
+      </div>
+      <div class="todo-board-body">
+        <div class="todo-item">
+          <div class="todo-check" onclick="this.classList.toggle('done')"></div>
+          <div class="todo-text">Finalize list of 15 businesses near Solana NYC office <span class="todo-tag tag-now">NOW</span></div>
+        </div>
+        <div class="todo-item">
+          <div class="todo-check" onclick="this.classList.toggle('done')"></div>
+          <div class="todo-text">Get confirmation on the viral halal cart location + owner contact <span class="todo-tag tag-now">NOW</span></div>
+        </div>
+        <div class="todo-item">
+          <div class="todo-check" onclick="this.classList.toggle('done')"></div>
+          <div class="todo-text">Design printout one-pager (biz pitch doc) — Claude can draft this <span class="todo-tag tag-now">NOW</span></div>
+        </div>
+        <div class="todo-item">
+          <div class="todo-check" onclick="this.classList.toggle('done')"></div>
+          <div class="todo-text">Print stickers for QR codes at each business <span class="todo-tag tag-soon">SOON</span></div>
+        </div>
+        <div class="todo-item">
+          <div class="todo-check" onclick="this.classList.toggle('done')"></div>
+          <div class="todo-text">Walk half-day: visit all 15 spots, drop off printouts + stickers <span class="todo-tag tag-soon">SOON</span></div>
+        </div>
+        <div class="todo-item">
+          <div class="todo-check" onclick="this.classList.toggle('done')"></div>
+          <div class="todo-text">Pitch Buena Vista Social Club — bring the numbers from week 1 <span class="todo-tag tag-later">LATER</span></div>
+        </div>
+        <div class="todo-item">
+          <div class="todo-check" onclick="this.classList.toggle('done')"></div>
+          <div class="todo-text">With Joe: revisit traction businesses, offer to refill $100 reward pool <span class="todo-tag tag-later">LATER</span></div>
+        </div>
+        <div class="todo-item">
+          <div class="todo-check" onclick="this.classList.toggle('done')"></div>
+          <div class="todo-text">Post campaign launch from @iqram Instagram — drive initial traffic <span class="todo-tag tag-soon">SOON</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ARI -->
+    <div class="todo-board">
+      <div class="todo-board-header">
+        <div class="owner" style="color: var(--accent);">Ari</div>
+        <h3>Concept & Coordination</h3>
+      </div>
+      <div class="todo-board-body">
+        <div class="todo-item">
+          <div class="todo-check" onclick="this.classList.toggle('done')"></div>
+          <div class="todo-text">Lock the reward structure in writing — absolute value, 10 Jelly = $1 <span class="todo-tag tag-now">NOW</span></div>
+        </div>
+        <div class="todo-item">
+          <div class="todo-check" onclick="this.classList.toggle('done')"></div>
+          <div class="todo-text">Approve the 15 business categories + final selection <span class="todo-tag tag-now">NOW</span></div>
+        </div>
+        <div class="todo-item">
+          <div class="todo-check" onclick="this.classList.toggle('done')"></div>
+          <div class="todo-text">Allocate $1,500 JellyCoin budget — $100 per business pool <span class="todo-tag tag-now">NOW</span></div>
+        </div>
+        <div class="todo-item">
+          <div class="todo-check" onclick="this.classList.toggle('done')"></div>
+          <div class="todo-text">Coordinate with Solana ecosystem contacts for amplification <span class="todo-tag tag-soon">SOON</span></div>
+        </div>
+        <div class="todo-item">
+          <div class="todo-check" onclick="this.classList.toggle('done')"></div>
+          <div class="todo-text">Create the chic interactive map design (passport UI) <span class="todo-tag tag-soon">SOON</span></div>
+        </div>
+        <div class="todo-item">
+          <div class="todo-check" onclick="this.classList.toggle('done')"></div>
+          <div class="todo-text">Define 30-day success metrics: posts, unique users, businesses converted <span class="todo-tag tag-soon">SOON</span></div>
+        </div>
+        <div class="todo-item">
+          <div class="todo-check" onclick="this.classList.toggle('done')"></div>
+          <div class="todo-text">Draft "Add Your Business" flow — for organic inbound interest <span class="todo-tag tag-later">LATER</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHRIS + JOE -->
+    <div class="todo-board">
+      <div class="todo-board-header">
+        <div class="owner" style="color: var(--accent3);">Chris + Joe</div>
+        <h3>Tech & Product</h3>
+      </div>
+      <div class="todo-board-body">
+        <div class="todo-item">
+          <div class="todo-check" onclick="this.classList.toggle('done')"></div>
+          <div class="todo-text">Build QR code → post metadata attachment (location tagging) <span class="todo-tag tag-now">NOW</span></div>
+        </div>
+        <div class="todo-item">
+          <div class="todo-check" onclick="this.classList.toggle('done')"></div>
+          <div class="todo-text">Create unique QR per business — scan attaches business ID to any post <span class="todo-tag tag-now">NOW</span></div>
+        </div>
+        <div class="todo-item">
+          <div class="todo-check" onclick="this.classList.toggle('done')"></div>
+          <div class="todo-text">Build "All posts from this business" view inside JellyJelly <span class="todo-tag tag-now">NOW</span></div>
+        </div>
+        <div class="todo-item">
+          <div class="todo-check" onclick="this.classList.toggle('done')"></div>
+          <div class="todo-text">Implement passport UI — stamp system, progress tracker, completion bonus <span class="todo-tag tag-soon">SOON</span></div>
+        </div>
+        <div class="todo-item">
+          <div class="todo-check" onclick="this.classList.toggle('done')"></div>
+          <div class="todo-text">Auto-verify actions: receipt OCR or manual review + JellyCoin credit <span class="todo-tag tag-soon">SOON</span></div>
+        </div>
+        <div class="todo-item">
+          <div class="todo-check" onclick="this.classList.toggle('done')"></div>
+          <div class="todo-text">Dashboard for iqram: live view of posts per business, reward pool levels <span class="todo-tag tag-soon">SOON</span></div>
+        </div>
+        <div class="todo-item">
+          <div class="todo-check" onclick="this.classList.toggle('done')"></div>
+          <div class="todo-text">Support for TikTok-style Q&A location metadata tagging <span class="todo-tag tag-later">LATER</span></div>
+        </div>
+        <div class="todo-item">
+          <div class="todo-check" onclick="this.classList.toggle('done')"></div>
+          <div class="todo-text">Blockchain visibility: public ledger showing reward pools on Solana <span class="todo-tag tag-later">LATER</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TIMELINE -->
+<section>
+  <div class="section-label">Roadmap</div>
+  <h2>30-Day Sprint</h2>
+  <p class="section-desc">From zero to traction. Move fast, track everything.</p>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-week">Week 0 (Now)</div>
+      <h4>Planning & Build</h4>
+      <p>Lock business list. Allocate budget. Chris + Joe build QR metadata + passport. iqram designs printout one-pager.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-week">Week 1</div>
+      <h4>Soft Launch — No Business Buy-in Needed</h4>
+      <p>iqram walks 15 businesses. Drops printouts + stickers. Businesses don't need to agree — we're promoting them regardless. Post on Instagram to drive first users.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-week">Week 2</div>
+      <h4>Track Traction, First Pitches</h4>
+      <p>Pull dashboard data. For top-traffic businesses, iqram + Joe visit in person. "Look at your posts this week — want to officially join and refill the pool?"</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-week">Week 3–4</div>
+      <h4>Scale, Press, & Passport Completions</h4>
+      <p>First users completing all 15 stamps. Celebrate publicly. Businesses seeing foot traffic from JellyJelly → want in. Expand to 30 spots. Press pitch.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- AMBASSADOR KIT -->
+<section id="kit">
+  <div class="section-label">Ambassador Kit</div>
+  <h2>Tools to Walk In</h2>
+  <p class="section-desc">
+    Everything iqram needs to spend half a day signing up 15 businesses. Show up like a pro.
+  </p>
+
+  <div class="kit-grid">
+    <div class="kit-item">
+      <h3>📄 The One-Pager</h3>
+      <p style="font-size: 13px; color: var(--muted);">A print-ready sheet to leave on the counter. Shows all businesses on the list. Has a "Add Your Business" CTA at the bottom.</p>
+      <ul>
+        <li>JellyJelly logo + JellyCoin NYC headline</li>
+        <li>List of all 15 participating businesses</li>
+        <li>What the QR code is (for customers)</li>
+        <li>"We're promoting you — for free. Here's proof." stat section</li>
+        <li>Contact info / Add Your Business QR at bottom</li>
+      </ul>
+    </div>
+    <div class="kit-item">
+      <h3>🏷️ The Sticker</h3>
+      <p style="font-size: 13px; color: var(--muted);">A small, chic sticker for the counter. QR code links to the scavenger hunt page. No explanation needed — just scan-worthy.</p>
+      <ul>
+        <li>QR code (unique per business)</li>
+        <li>"Scan for free Jelly" or "Scan to earn rewards"</li>
+        <li>JellyJelly logo</li>
+        <li>Sized for counter, register, or door</li>
+      </ul>
+    </div>
+    <div class="kit-item">
+      <h3>🗣️ Pitch Script (60 sec)</h3>
+      <div class="pitch-box" style="margin-top: 12px;">
+        <p style="font-size: 14px;">"Hey — I'm iqram from JellyJelly. We've been sending people to your spot as part of our NYC scavenger hunt. Look — [show phone] — these are all posts from your business this week. We're giving customers free rewards for coming here. All I need is to put this sticker on your counter. That's it. We're promoting you either way — this just makes it official."</p>
+        <div class="speaker">— iqram's walk-in pitch</div>
+      </div>
+    </div>
+    <div class="kit-item">
+      <h3>📊 The Leave-Behind</h3>
+      <p style="font-size: 13px; color: var(--muted);">After the pitch — even if they say no, leave this.</p>
+      <ul>
+        <li>Shows how Blockchain tracking works (1 sentence)</li>
+        <li>Shows proof: "X people posted from here last week"</li>
+        <li>Simple CTA: scan to see your business page on JellyJelly</li>
+        <li>Optional: "Want $100 in JellyCoin? Text us."</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- DOWNLOAD QR -->
+<section id="download">
+  <div class="section-label">Get the App</div>
+  <h2>Download JellyJelly</h2>
+  <p class="section-desc">
+    Put this QR on every printout, sticker, and social post. Scan = passport + hunt.
+  </p>
+
+  <div class="qr-section">
+    <div class="qr-wrap">
+      <div id="qrcode"></div>
+    </div>
+    <div class="qr-info">
+      <h3>jellyjelly.com/app</h3>
+      <p>
+        This QR links to the JellyJelly app download. Embed this on the counter sticker, the one-pager footer, Instagram story, and anywhere a potential user might see it.
+        <br><br>
+        Every scan → passport auto-created. First stamp: completing a profile.
+      </p>
+      <div class="app-badges">
+        <a href="https://apps.apple.com/us/app/jellyjelly-video-chats/id6505022038" class="app-badge" target="_blank">
+          <span>🍎</span> App Store (iOS)
+        </a>
+        <a href="https://jellyjelly.com/app" class="app-badge" target="_blank">
+          <span>📲</span> Get the App
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">JellyCoin NYC</div>
+  <p>Internal Planning Doc · Spring 2026 · JellyJelly Scavenger Hunt</p>
+  <p style="margin-top: 8px;">$1,500 in rewards · 15 businesses · 30 days · NYC</p>
+</footer>
+
+<script>
+  // Generate QR code
+  new QRCode(document.getElementById("qrcode"), {
+    text: "https://jellyjelly.com/app",
+    width: 180,
+    height: 180,
+    colorDark: "#000000",
+    colorLight: "#ffffff",
+    correctLevel: QRCode.CorrectLevel.H
+  });
+
+  // Checkbox click state persistence in session
+  document.querySelectorAll('.todo-check').forEach((box, i) => {
+    const saved = sessionStorage.getItem('todo-' + i);
+    if (saved === 'done') box.classList.add('done');
+    box.addEventListener('click', () => {
+      sessionStorage.setItem('todo-' + i, box.classList.contains('done') ? 'done' : '');
+    });
+  });
+</script>
+
+</body>
+</html>
